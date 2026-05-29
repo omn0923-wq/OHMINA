@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns:th="www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<h5><a th:href="@{/}">index.html로 돌아가기</a></h5>
+<ul>localhost:8080/members?name=장원영&age=20 여기에서 받음.
+    <li>name = [[${name}]]</li>
+    <li>age = [[${age}]]</li>
+</ul>
+<ul>localhost:8080/members/2에서 받음.
+    <li>path = [[${path}]]</li>
+</ul>
+<ul>localhost:8080/members/1?name=홍길동 여기로 받음.
+    <li>name = [[${data['name2']}]]</li>
+    <li>path = [[${data['path2']}]]</li>
+</ul>
+</body>
+</html>

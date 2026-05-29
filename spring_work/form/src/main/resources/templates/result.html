@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<h1>결과 출력</h1>
+<ul>
+    <li th:text="${dto.name}"></li>
+    <li th:text="${dto.age}"></li>
+</ul>
+<hr>
+<ul>True Or False
+    <li th:text="${dto.trueOrFalse}"></li>
+</ul>
+<hr>
+<ul th:each="hobby: ${dto.hobbies}">선택한 취미
+    <li th:text="${hobby}"></li>
+</ul>
+<hr>
+<ul>선택한 언어
+    <li th:text="${dto.language}"></li>
+</ul>
+<hr>
+<ul>선택한 국가
+    <li th:text="${dto.country}"></li>
+</ul>
+</body>
+</html>

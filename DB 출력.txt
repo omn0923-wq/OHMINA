@@ -1,0 +1,59 @@
+UPDATE telbook
+SET name = '?',
+age = ?,
+address = '?',
+phone = '?'
+WHERE id = ?;
+
+Update 처리 완료
+Update: ExecuteUpdate임.
+
+select category_id, avg(price) as Average
+from products
+group by category_id;
+
+select name, price, category_id,
+avg(price) over(partition by category_id) as avg_price 
+from products;
+
+select name, price, category_id,
+sum(price) over(order by price) as 누적합계
+from products;
+
+select name, price, category_id,
+row_number() over(order by price desc) as 순위
+from products;
+
+select name, price, category_id,
+rank() over(order by price desc) as 순위
+from products;
+
+카테고리별 가격의 순위 매기기
+select name, category_id, price,
+rank() over(partition by category_id order by price desc) as price_rank
+from products;
+
+select name, category_name, price,
+rank() over(partition by p.category_id order by price desc) as price_rank
+from products p
+inner join categories c
+on p.category_id = c.category_id;
+
+카테고리별 최고가 상품 출력
+select * from (
+select name, category_id, price,
+rank() over(partition by category_id order by price desc) as result
+from products
+) t
+where result <= 3;
+
+LAG
+Lead
+select name, price,
+lag(price) over(order by price) as price_diff
+from products;
+
+select name, price,
+lag(price) over(order by price) as before_x,
+lead(price) over(order by price) as next_x
+from products;

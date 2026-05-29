@@ -1,0 +1,27 @@
+3-way merge
+squash and merge 많이 씀.
+rebase
+
+feature(작업 용도)/login(작업명)
+fix(수정)/login(기능 이름)
+document/read me
+branch 작업 시 main에 바로 push하는 것이 아닌 원격에 똑같은 branch에 올리고 오류가 없으면 main에 올림. 
+이를 pull Reguest라 함. check out
+main에 올리면 branch는 날림.
+
+git checkout -b feature/login
+touch: 빈 껍데기 파일 생성하는 명령어
+vi: 리눅스 기본 에디터
+:q! - 저장 없이 나가기
+:wq - 저장하고 나가기
+revert: 커밋 되돌리기(단, commit 되돌리는 커밋을 만들어야 함.)
+
+pull
+branch
+commit
+만든 branch로 원격에 push
+충돌 확인
+3가지의 merge 중 하나 선택
+rebase는 모두가 잘 사용하지 않는 한 사용하지 않음.
+branch 삭제 후
+pull

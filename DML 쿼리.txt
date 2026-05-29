@@ -1,0 +1,77 @@
+DML(Data Manipulation Language)-조작어
+> Select/Insert/Update/Delete
+DDL(Data Definition Language)-정의어
+> Create(생성)/Alter(변경)
+Alter table products
+add column stock int
+default 0 after price;
+
+1. Select 구문-검색
+Select distinct 필드1, 필드2 from 테이블명: 중복 없이 필드1과 필드2만
+where 조건
+ⓐ 관계연산,논리연산:
+필드명 >= 값 and(or) 필드명 <= 값(등호 없으면 between X)
+ⓑ 필드명 Between 10 And 20: 10보다 크거나 같고 20 보다 작거나 같다
+ⓒ 필드명 in ('서울', '부산')
+ⓓ 필드명 like '%서울%' (or)
+- like는 작음 따옴표 필수
+*: 전체
+Order by 필드명 asc/desc: 정렬, asc는 생략 가능, 조건 where 뒤에 옴.
+limit 5 offset 10 (10번째부터 5개 가져오기)
+
+2. Delete 구문-레코드 삭제
+Delete From 테이블명 Where 조건;
+
+3. Update 구문-데이터 수정
+Update 테이블명 Set 필드 = 값, 필드=값 Where 조건
+
+4. Insert 구문-데이터 입력
+ⓐ 기본: Insert into 테이블명(필드, 필드) Values(값, 값);
+ⓑ 전체 입력: Insert into 테이블명 Values(값, 값);
+ⓒ 많이 입력: 
+Insert into 테이블명 Values
+(값, 값),
+(값, 값),
+(값, 값);
+
+selet *
+from users as u
+where uses u_id = orders.u_id
+and u.u_id
+selet *
+from users u
+inner join order o
+on u.u_id = o.u_id
+selet *
+from users u
+inner join orders o
+on u.u_id = o.u_id
+where u.u_id = 1;
+
+inner join: 공통적인 것만 찾아옴.
+inner join A left B: A 것만
+inner join A right B: B 것만
+
+select c.category_id, c.category_name, p.name
+from categories as c 
+inner join products as p
+on c.category_id = p.category_id
+where c.category_id = 2;
+
+where이 조건문이 맞지만, table과 table 사이에서는 on을 씀.
+
+select c.category_name, p.name, p.price, o.qty, d.order_date
+from categories c
+inner join products p
+on c.category_id = p.category_id
+inner join order_items o
+on p.p_id = o.p_id
+inner join orders d
+on o.o_id = d.o_id
+where p.name in ('딸기');
+
+select c.category_name, p.name, p.price, o.qty, d.order_date
+from categories c
+left inner join products p
+on c.category_id = p.category_id
+where p.name is null;

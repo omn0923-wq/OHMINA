@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<h1>원하시는 페이지로 이동해요.</h1>
+<ul>
+    <li><a href="/main/members">members.html</a></li>
+</ul>
+<ul>
+    <li><a href="/main">main.html</a></li>
+</ul>
+<h3>쿼리 파라미터 사용</h3>
+<ul> localhost:8080/members?name=장원영&age=20
+    <!-- 타임리프에서 링크는 @를 사용 -->
+    <!--<li>[[${jang.name}]]</li>-->
+    <li><a th:href="@{|/members?name=${jang.name}&age=${jang.age}|}">쿼리 파라미터</a></li>
+</ul>
+<h3>Path Variable 사용</h3>
+<ul>localhost:8080/members/2
+    <li><a th:href="@{|/members/${path}|}">경로 변수</a></li>
+</ul>
+<h3>쿼리 파라미터 + Path Variable
+    <ul>localhost:8080/memberInfo/2?name=장원영
+        <li><a th:href="@{|/memberInfo/${path}?name=${jang.name}|}">쿼리 파라미터 + Path Variable</a></li>
+    </ul>
+</h3>
+<h3>Thymeleaf 시간 관련 Util
+    <ul>localhost:8080/date
+        <li><a th:href="@{/date}">UTIL</a></li>
+    </ul>
+</h3>
+</body>
+</html>

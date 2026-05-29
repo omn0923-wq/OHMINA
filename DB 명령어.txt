@@ -1,0 +1,347 @@
+C: Create - insert into(필드명1, 필드명2, ) values(값1, 값2, )
+R: Read - Select distinct 필드명 as 별칭, count(*) as 필드 별칭
+from 테이블명1 [as] a
+inner join 테이블명2 [as] b
+on a.pk = b.fk]
+where 조건
+필드 >= 값 And(Or) 필드 < 값
+필드 between 값1 and 값2
+필드 in (값1, 값2) ... or 연산
+필드 like '%값%'
+group by 필드명
+having 그룹 별칭 < 조건
+Order by 필드명 asc(desc), ...
+U: Update - Update 테이블명 set 필드명 = 값, 필드명 = 값
+where 조건
+D: Delete - Delete from 테이블명 where 조건
+
+ERD 그리는 사이트
+draw.io
+
+localhost(내 컴퓨터): 3306
+127.0.0.1:3306
+mysql port: 3306
+mariadb: 3306
+
+JDBC(Java Database Connectivity)
+
+1. DB 접속
+> mysql -uroot -p
+
+2. DB 목록 확인
+> show databases;
+
+3. DB 사용하기
+> use 데이터베이스명;
+
+4. DB 안의 table 확인:
+> show tables;
+
+5. table의 내용 전체 확인
+> select * from 테이블명;
+
+6. table의 구조 확인(describe)
+>desc 테이블명;
+
+7. field 이름의 별칭: as
+> select 3*5 as 결과;
+
+8. database 및 table 삭제: drop(복구 불가, 구조도 삭제)
+> delete from table DB 이름 where(조건 필수); (내용 삭제)
+> drop database DB 이름;
+> drop database DB 이름;
+
+9. database 생성
+> create database 데이터베이스 이름;
+
+10. data type
+  DB                                Java
+- int                            -> int
+- biging                        -> long -> PK
+- decimal(10, 2)              -> 돈(전체 10자리 중 2자리가 소수)
+  1200.53			  boolean
+- tinyint                        -> boolean
+- char(크기)                    -> String --> 크기 고정(10)
+- varchar(기본 255자)        -> String(가변)
+- text                           -> 긴 문자열(게시판의 내용)
+- data/datatime/timestamp -> ""
+
+11. table 생성
+======================================
+필드명	타입		길이	제약 조건
+======================================
+id	bigint			primay key, auto_increment
+name	varchar(100)		not null
+tel	varchar(50)
+======================================
+create table users (
+id	 bigint			 primary key auto_increment,
+name	 varchar(100)		 not null,
+tel	 varchar(50)
+);
+
+PK: primary key
+NN: not null
+UQ: uniqe
+AI: auto increment
+
+12. table에 data 추가
+- 필드명을 지정해서 입력하는 경우
+Insert into 테이블명 (컬럼1, 컬럼2...)
+values ('값1', '값2', 정수3...)
+--------------------------------------
+insert into users(name, email)
+values('홍길동', 'hong@test.com');
+--------------------------------------
+- 전체를 입력하는 경우
+--------------------------------------
+insert into users
+values(3, '장원영', 'jang@test.com');
+--------------------------------------
+- 여러 데이터 입력하기
+insert into users(name, email)
+values
+('김철수', 'kim@test.com'),
+('이영희', 'lee@test.com'),
+('박민수', 'park@test.com');
+--------------------------------------
+13. 정렬
+> ordery by 필드명 Asc(Ascending)/desc(Descending)
+- 한 개 이상은 ,
+
+14. 개수 세기
+select count(u_id) from users;(대부분 괄호 안에는 *)
+
+15. 평균 구하기
+select avg(age) from users;
+max: 최대
+min: 최소
+sum: 합계
+
+16. 반올림(소수점)
+select round(123.456, 2); -> 세 번째 자리에서 반올림. 뒤에 수가 음수면 소수점에서가 아닌 정수에서 반올림.
+ceil: 올림
+floor: 내림
+
+17. concat()
+select concat(name, ' 님') from users;
+-> name 뒤에 님을 붙임.
+
+18. 발췌 substring
+select substring('SQL Database', 1, 5);
+substring_index(문자열, 찾을 문자, 몇 번째) -> 몇 번째 이후를 다 날려버리는 함수. (-가 붙으면 '' 기준으로 왼쪽을 날림.)
+
+19. 좌우 공백 날림
+select trim(' aaa    ');
+
+20. now(), current()
+select now(), curdate);
+
+datediff:날짜 간의 차이
+
+having
+
+21. 서브 쿼리(Subquery)
+select * from girl_group
+where g_id = (
+select g_id from song
+where title like '%super%'
+);
+
+조건: products 테이블에서 단가의 평균 금액 이상인 
+제품의 리스트를 출력
+select * from products
+where price >= (
+select avg(price) from products
+);
+
+k_pop DB에서 2024년 5월에 발표된 노래의 그룹 이름
+1. 2024년 5월 발표 자료 -> g_id 획득
+select * from song
+where year(release_date) = 2024 and month(release_date) = 5;
+2. 획득된 g_id를 갖고 girl_group에서 name을 출력
+select name from girl_group
+where g_id in (
+select g_id from song
+where year(release_date) = 2024 and month(release_date) = 5
+);
+
+song 테이블의 5번 곡을 삭제
+delete from song where title = 'magnetic';
+
+히트곡이 없는 걸그룹의 이름
+1. join(left)
+select g.name, g.g_id from girl_group g
+left join song s
+on g.g_id = s.g_id
+where s.g_id is null;
+
+2. subquery
+select name from girl_group g
+where not exists(
+select * from
+song s
+where g.g_id = s.g_id
+);
+
+문제: 카테고리별 제품의 평균 가격
+출력: category_id, category_name, 평균 금액
+1 . join
+select c.category_id, c.category_name, avg(price) as 평균금액
+from categories c
+inner join products p
+on c.category_id = p.category_id
+group by c.category_id
+order by 평균금액 desc;
+
+2.subquery
+select category_id, avg(price) as 평균금액
+from (
+select category_id, price from products
+) as p
+group by category_id;
+
+ select category_id, count(*) from products
+ group by category_id;
+
+create table users(
+u_id bigint primary key auto_increment,
+name varchar(100) not null,
+email varchar(200)
+);
+
+
+
+create table categories(
+category_id bigint primary key auto_increment,
+category_name varchar(100) not null
+);
+drop table products;
+create table products(
+p_id bigint primary key auto_increment,
+name varchar(100) not null,
+price int not null,
+category_id bigint not null
+);
+
+create table orders(
+o_id bigint primary key auto_increment,
+u_id bigint not null,
+order_date datetime default current_timestamp
+);
+
+create table order_items(
+oi_id bigint primary key auto_increment,
+o_id bigint not null,
+p_id bigint not null,
+qty int
+);
+
+categories
+category_id
+category_name
+
+insert into users(name, email)
+values('안유진', 'ahn@test.com');
+
+delete from users
+where u_id = 4;
+where = if(조건/사칙연산동일)
+
+categories
+(컴퓨터)
+
+products
+('노트북', 1200000, 1),
+('마우스', 20000, 1),
+('키보드', 50000, 1)
+
+between A and B 
+in ('서울', '부산') 
+like %김
+in: 또는
+like:
+와일드카드문자(like 구문 안에서 사용, 정렬)
+김%: 무조건 김으로 시작하고 뒤는 없거나 한 자 이상 무한
+%김%: 앞뒤는 상관없으나, 가운데는 무조건 김. 
+_: 무조건 한 자 필수
+limit 개수: 
+offset '': 몇 번째부터
+select distinct 필드명 from 테이블
+distinct: 중복된 거 빼고
+ 
+Update 테이블명 
+set 필드명 = 값 
+where
+
+Update users
+set age = 20
+where u_id  = 1;
+
+select category_id as c_id, avg(price) as avg, max(price) as max
+from products
+where char_length(name) = 3
+group by category_id
+having avg > 4000
+order by max desc;
+
+select c.category_name, sum(p.price * o.qty) as 금액
+from categories c
+inner join products p
+on c.category_id=p.category_id
+inner join order_items o
+on p.p_id=o.p_id
+group by c.category_name
+order by 금액 desc;
+
+select p.name, sum(p.price*o.qty) as 금액
+from products p
+join order_items o
+on p.p_id=o.p_id
+group by p.name
+order by 금액 desc 
+limit 3;
+
+select u.u_id, u.name, o.order_date, p.name
+from users u
+join orders o
+on u.u_id=o.u_id
+join order_items oi
+on o.o_id=oi.o_id
+join products p
+on p.p_id=oi.p_id
+order by u.name, o.order_date desc;
+
+create table employees(
+emp_id int primary key auto_increment,
+name varchar(100) not null,
+manager_id int
+);
+insert into employees (name, manager_id) values
+('CEO', null),
+('김부장', 1),
+('이과장', 2),
+('박대리', 3);
+
+select e.emp_id, e.name 직원, m.name 관리자
+from employees e
+left join employees m
+on e.manager_id = m.emp_id;
+
+insert into girl_group(g_id, name, debut, enter_id)
+values
+(1, 'aespa', '2020-11-17', 1),
+(2, 'IVE', '2021-12-01', 2),
+(3, 'LE SSERAFIM', '2022-05-02', 3),
+(4, 'NewJeans', '2022-07-22', 4),
+(5, 'ILLIT', '2024-03-25', 5),
+(6, 'BABYMONSTER', '2024-04-01', 6);
+
+insert into song(s_id, title, release_date, g_id)
+values
+(1, 'Supernova', '2024-05-13'	, 1),
+(2, 'HEYA', '2024-04-29', 2),
+(3, 'CRAZY', '2024-08-30', 3),
+(4, 'How Sweet', '2024-05-24', 4),
+(5, 'Magnetic', '2024-03-25', 5),
+(6, 'SHEESH', '2024-04-01', 6);

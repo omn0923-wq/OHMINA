@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<h1>LocalDateTime</h1>
+<ul>
+    <li>default = <span th:text="${localDate}"></span></li>
+    <li>yyyy-MM-dd HH:mm:ss = <span th:text="${#temporals.format(localDate, 'yyyy-MM-dd HH:mm:ss')}">
+    </span></li>
+    <li>yyyy-MM-dd/a hh:mm:ss = <span th:text="${#temporals.format(localDate, 'yyyy-MM-dd/a hh:mm:ss')}">
+    </span></li>
+    <li>yyyy년 MM월 dd일 (a) hh시 mm분 ss초 = <span
+            th:text="${#temporals.format(localDate, 'yyyy년 MM월 dd일 (a) hh시 mm분 ss초')}">
+    </span></li>
+    <li>yyyy년 MM월 dd일 (E) a hh시 mm분 ss초 = <span
+            th:text="${#temporals.format(localDate, 'yyyy년 MM월 dd일 (E) a hh시 mm분 ss초')}">
+    </span></li>
+    <li>yyyy년 MM월 dd일 (EEEE) a hh시 mm분 ss초 = <span
+            th:text="${#temporals.format(localDate, 'yyyy년 MM월 dd일 (EEEE) a hh시 mm분 ss초')}">
+    </span></li>
+</ul>
+</body>
+</html>

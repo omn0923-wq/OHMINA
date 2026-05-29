@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html xmlns:th="www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Main Page</title>
+</head>
+<body>
+<h1>세션 로그인 메인 페이지</h1>
+<hr>
+<h3>세션 정보 확인</h3>
+<ul>
+    <li>loginEmail: <span th:text="${session.loginEmail}"></span></li>
+    <div th:if="${session.loginedDto != null}">
+        <li>loginName: <span th:text="${session.loginedDto.memberName}"></span></li>
+    </div>
+    <li>role: <span th:text="${session.role}"></span></li>
+</ul>
+<hr>
+<!--로그인이 되어있는 상태-->
+<div th:if="${session.loginEmail != null}">
+    <h3>
+        로그인 중: <span th:text="${session.loginEmail}"></span>
+    </h3>
+    <h5><a th:href="@{/member/update}">내 정보 수정</a></h5>
+    <h5><a th:href="@{/member/logout}">로그아웃</a></h5>
+</div>
+<!--로그아웃이 되어있는 상태-->
+<div th:if="${session.loginEmail == null}">
+    <h3>
+        현재 로그아웃 상태입니다.
+    </h3>
+    <br>
+    <h5><a th:href="@{/member/login}">로그인하기</a></h5>
+    <h5><a th:href="@{/member/signup}">회원 가입하기</a></h5>
+</div>
+<!--ADMIN 권한으로 로그인되어 있는 상태-->
+<hr>
+<div th:if="${session.role != null and session.role.name() == 'ADMIN'}">
+    <h3>ADMIN 전용 메뉴</h3>
+    <ul>
+        <li><a th:href="@{/member/list}">회원 관리</a></li>
+        <li>관리자 페이지</li>
+        <li>통계 확인</li>
+    </ul>
+</div>
+<!--USER 권한으로 로그인되어 있는 상태-->
+<hr>
+<div th:if="${session.role != null and session.role.name() == 'USER'}">
+    <h3>USER 전용 메뉴</h3>
+    <ul>
+        <li><a th:href="@{/member/update}">내 정보 수정하기</a></li>
+        <li>상품 조회</li>
+        <li>장바구니</li>
+    </ul>
+</div>
+<hr>
+<ul>
+    <li><a th:href="@{/member/myPage}">마이 페이지로 이동하기</a></li>
+</ul>
+</body>
+</html>

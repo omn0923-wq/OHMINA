@@ -1,0 +1,37 @@
+kakao-api-key
+39e2ffb5394ab306aa413dd0a5f6526d
+
+Authorization: KakaoAK 39e2ffb5394ab306aa413dd0a5f6526d
+
+x: 127.027515054417,
+y: 37.2769375834208
+
+카카오 우편 번호 검색 서비스
+<script src="//t1.kakaocdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js"></script>
+<script>
+    new kakao.Postcode({
+        oncomplete: function(data) {
+            // 팝업에서 검색결과 항목을 클릭했을때 실행할 코드를 작성하는 부분입니다.
+            // 예제를 참고하여 다양한 활용법을 확인해 보세요.
+        }
+    }).open();
+</script>
+
+카카오 지도 바로가기
+	https://map.kakao.com/link/map/빈센트대성약국,37.27725725299761,127.02798254247627
+
+로드뷰
+	https://map.kakao.com/link/roadview/37.27725725299761,127.02798254247627
+
+            "address_name": "경기 수원시 팔달구 인계동 208-6",
+            "category_group_code": "PM9",
+            "category_group_name": "약국",
+            "category_name": "의료,건강 > 약국",
+            "distance": "54",
+            "id": "8864430",
+            "phone": "031-225-7997",
+            "place_name": "빈센트대성약국",
+            "place_url": "http://place.map.kakao.com/8864430",
+            "road_address_name": "경기 수원시 팔달구 중부대로 104",
+            "x": "127.02798254247627",
+            "y": "37.27725725299761"

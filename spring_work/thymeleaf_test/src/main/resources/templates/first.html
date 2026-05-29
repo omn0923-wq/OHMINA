@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<!-- 이 페이지는 타임리프로 동적 변환돼서 날아가는 페이지로 씀. -->
+<!-- 컨트롤러에서 보낸 model을 얘가 열어볼 수가 있어요. -->
+<html xmlns:th="www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<h1>Test Page</h1>
+<h2>안녕하세요. <span th:text="${name}"></span> 님!</h2>
+<p>하이~ [[${name}]] 님!</p>
+</body>
+</html>

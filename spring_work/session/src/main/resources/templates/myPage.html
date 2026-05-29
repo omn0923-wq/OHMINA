@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html xmlns:th="www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>MYPage</title>
+</head>
+<body>
+<h1>마이 페이지</h1>
+<p>인터셉터(Interceptor)를 통과한 로그인된 사용자만 접근 가능한 페이지예요.</p>
+<p>현재 로그인: <span th:text="${session.loginEmail}"></span></p>
+<a th:href="@{/member}"></a>
+</body>
+</html>

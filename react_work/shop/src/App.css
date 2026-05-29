@@ -1,0 +1,21 @@
+html,
+body,
+#root {
+  margin: 0;
+}
+
+.main-full {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+/* 대문 사진 */
+/* public/images 폴더에서  */
+/* public 폴더에서 이미지 가져올 때는 절대 경로 */
+.main-bg {
+  height: 400px;
+  width: 100%;
+  background-image: url("/images/bg.png");
+  background-size: cover;
+  background-position: center;
+}

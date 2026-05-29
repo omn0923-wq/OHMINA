@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>회원 목록</title>
+</head>
+<body>
+
+<h1>전체 회원 목록</h1>
+
+<table border="1">
+    <thead>
+    <tr>
+        <th>이메일</th>
+        <th>이름</th>
+        <th>권한</th>
+        <th>가입일</th>
+        <th>수정일</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    <tr th:if="${message !=null}" th:text="${message}"></tr>
+    <tr th:if="${message == null}" th:each="member: ${memberList}">
+        <td th:text="${member.memberEmail}"></td>
+        <td th:text="${member.memberName}"></td>
+        <td th:text="${member.role}"></td>
+        <td th:text="${#temporals.format(member.createdAt, 'yyyy-MM-dd HH:mm')}"></td>
+        <td th:text="${#temporals.format(member.updatedAt, 'yyyy-MM-dd HH:mm')}"></td>
+    </tr>
+    </tbody>
+</table>
+
+<br>
+
+<a th:href="@{/member}">메인으로</a>
+
+</body>
+</html>

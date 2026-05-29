@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>회원 가입</title>
+</head>
+<body>
+<h1>회원 가입</h1>
+<form th:action="@{/member/signup}" method="post" th:object="${dto}">
+    <div>
+        <label>이메일</label>
+        <input type="text" th:field="*{memberEmail}">
+    </div>
+    <div>
+        <label>비밀번호</label>
+        <input type="password" th:field="*{memberPassword}">
+    </div>
+    <div>
+        <label>이름</label>
+        <input type="text" th:field="*{memberName}">
+    </div>
+    <input type="submit" value="회원 가입">
+</form>
+</body>
+</html>

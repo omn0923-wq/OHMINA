@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html xmlns:th="www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<h2>Member Object</h2>
+<ul>
+    <li th:text="${hong.name}"></li>
+    <li th:text="${hong.age}"></li>
+</ul>
+<h2>IVE Member List</h2>
+<ul>
+    <li th:text="${ive[0].name}"></li>
+    <li th:text="${ive[1].name}"></li>
+    <li th:text="${ive[2].name}"></li>
+</ul>
+</body>
+</html>

@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<!-- 웹 페이지를 동적으로 수정하려면 Thymeleaf를 선언 -->
+<html xmlns:th="www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<h1>Hello~</h1>
+<!-- /main/hello 요청했을 때 Model에 담겨온 것으로 풀어서 동적으로 처리 -->
+<h3 th:text="${name}">이름을 출력할 장소</h3>
+<p>안녕하세요!, [[${name}]] 님.</p>
+</body>
+</html>
